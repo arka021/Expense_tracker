@@ -8,6 +8,7 @@ import ExpenseForm from './components/ExpenseForm';
 import ExpenseSummary from './components/ExpenseSummary';
 import ExpenseList from './components/ExpenseList';
 import CategoryFilter from './components/CategoryFilter';
+import Add_to_card from './components/Add_to_card';
 
 function App() {
   const [count, setCount] = useState(0);
@@ -20,6 +21,7 @@ function App() {
         <ExpenseForm />
         <CategoryFilter />
         <ExpenseList />
+        <Add_to_card />
       </main>
     </>
   );

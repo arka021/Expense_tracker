@@ -8,7 +8,7 @@ function ExpenseCard() {
 
       <div className="expense-amount">
         <span>₹500</span>
-        <button>Delete</button>
+        <button>Add To Card</button>
       </div>
     </div>
   );

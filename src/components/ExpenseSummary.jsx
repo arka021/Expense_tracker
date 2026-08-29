@@ -3,7 +3,7 @@ function ExpenseSummary() {
     <section className="expense-summary">
       <div className="summary-card">
         <h3>Total Expenses</h3>
-        <p>₹0</p>
+        <p>₹0 Arka</p>
       </div>
 
       <div className="summary-card">

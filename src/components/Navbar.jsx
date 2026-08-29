@@ -5,7 +5,7 @@ function Navbar() {
 
       <div className="navbar-links">
         <a href="#">Dashboard</a>
-        <a href="#">Expenses</a>
+        <a href="#">Add to Card</a>
       </div>
     </nav>
   );
