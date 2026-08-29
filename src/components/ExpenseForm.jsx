@@ -1,105 +1,90 @@
-import Products from '../myData/products.json';
-import { useState, useEffect, useRef } from 'react';
+import { useState } from "react";
 
 function ExpenseForm() {
-  const [keyWord, setKeyWord] = useState("");
-  const [storeKeyword, setStorekeyword] = useState([])
-  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    amount: "",
+    category: "",
+  });
 
-  const categoryRef = useRef(null);
+  const [expenses, setExpenses] = useState([]);
 
-  // Get unique categories
-  const categories = [
-    ...new Set(
-      Products.products.map((product) => product.category)
-    )
-  ];
-  
-  // Search categories and limit to 5
-  const results = categories
-    .filter((category) =>
-      category.toLowerCase().includes(keyWord.toLowerCase())
-    )
-    .slice(0, 5);
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  // Select category
-  const handleSelect = (category) => {
-    setKeyWord(category);
-    setShowSuggestions(false);
+    const newExpenses = [
+      ...expenses,
+      formData,
+    ];
+
+    console.log(newExpenses);
+
+    setExpenses(newExpenses);
+
+    // Clear form
+    setFormData({
+      name: "",
+      amount: "",
+      category: "",
+    });
   };
-
-  // Close suggestions when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        categoryRef.current &&
-        !categoryRef.current.contains(event.target)
-      ) {
-        setShowSuggestions(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
 
   return (
     <section className="expense-form">
       <h2>Add Expense</h2>
 
-      <form>
+      <form onSubmit={(e)=>handleSubmit}>
         <div className="form-group">
           <label>Expense Name</label>
+
           <input
             type="text"
             placeholder="e.g. Groceries"
+            value={formData.name}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                name: e.target.value,
+              })
+            }
           />
         </div>
 
         <div className="form-group">
           <label>Amount</label>
+
           <input
             type="number"
             placeholder="e.g. 500"
+            value={formData.amount}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                amount: e.target.value,
+              })
+            }
           />
         </div>
 
-        {/* Category */}
-        <div
-          className="form-group category-wrapper"
-          ref={categoryRef}
-        >
-          <label htmlFor="category">Category</label>
+        <div className="form-group">
+          <label>Category</label>
 
-          <input
-            id="category"
-            type="text"
-            placeholder="Search category..."
-            value={keyWord}
-            onFocus={() => setShowSuggestions(true)}
-            onChange={(e) => {
-              setKeyWord(e.target.value);
-              setShowSuggestions(true);
-            }}
-          />
-
-          {showSuggestions && results.length > 0 && (
-            <div className="suggestions">
-              {results.map((category) => (
-                
-                <div
-                  key={category}
-                  className="suggestion"
-                  onClick={() => handleSelect(category)}
-                >
-                  {category}
-                </div>
-              ))}
-            </div>
-          )}
+          <select
+            value={formData.category}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                category: e.target.value,
+              })
+            }
+          >
+            <option value="">Select category</option>
+            <option value="food">Food</option>
+            <option value="transport">Transport</option>
+            <option value="shopping">Shopping</option>
+            <option value="bills">Bills</option>
+            <option value="other">Other</option>
+          </select>
         </div>
 
         <button type="submit">
