@@ -1,7 +1,7 @@
-import { useState } from "react";
 
-function Add_to_card() {
-  const [cart, setCart] = useState([]);
+
+function Add_to_card({ cart, setCart }) {
+  
 
   const products = [
     { id: 1, name: "T-Shirt", price: 500 },
